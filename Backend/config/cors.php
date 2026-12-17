@@ -19,11 +19,11 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['http://localhost:5173'],
+    'allowed_origins' => ['http://localhost:5174'],
 
     'allowed_origins_patterns' => [],
 
-    'allowed_headers' => [ 'X-CSRF-TOKEN', 'Content-Type', 'Authorization,*'],
+    'allowed_headers' => [ 'X-CSRF-TOKEN', 'x-xsrf-token', 'Content-Type', 'Authorization,*'],
 
     'exposed_headers' => ['*'],
 
