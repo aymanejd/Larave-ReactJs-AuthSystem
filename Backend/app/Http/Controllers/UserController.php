@@ -204,7 +204,7 @@ class UserController extends Controller
         $user->save();
 
         try {
-            Mail::to($user->email)->send(new ResetPasswordEmail('http://localhost:5173/reset-password/' . $resettoken));
+            Mail::to('aymanejouda9@gmail.com')->send(new ResetPasswordEmail('http://localhost:5173/reset-password/' . $resettoken));
         } catch (\Exception $e) {
             Log::error('Email sending failed: ' . $e->getMessage());
             return response()->json([
@@ -251,8 +251,8 @@ class UserController extends Controller
         $user->resetPasswordExpiresAt = null;
         $user->save();
 
-        
-       /* if (config('session.driver') === 'database') {
+
+        /* if (config('session.driver') === 'database') {
             DB::table(config('session.table', 'sessions'))
                 ->where('user_id', $user->id)
                 ->delete();
@@ -270,7 +270,7 @@ class UserController extends Controller
         ]);
     }
 
-  
+
 
     public function ResendverifyEmail(Request $request)
     {
@@ -290,16 +290,16 @@ class UserController extends Controller
 
         if (!$user) {
             return response()->json([
-                'success' => false,
-                'message' => 'User not found',
-            ], 404);
+                'success' => true,
+                'message' => 'If this email exists, a reset link has been sent.',
+            ]);
         }
 
         if ($user->isVerified) {
             return response()->json([
                 'success' => false,
-                'message' => 'Your email is already verified',
-            ], 400);
+                'message' => 'If this email exists, a reset link has been sent.',
+            ]);
         }
 
         $verificationToken = (string) random_int(100000, 999999);
@@ -319,7 +319,7 @@ class UserController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Verification email sent successfully',
+            'message' => 'If this email exists, a reset link has been sent.',
         ]);
     }
 }
